@@ -1,0 +1,7 @@
+method,n_predicted_chimeras,n_fn,n_fp
+removeBimeraDenovo_default,2999,3938,1616
+removeBimeraDenovo_optimized,3788,2717,1160
+uchime_denovo_default,4893,536,48
+uchime_denovo_optimized,5255,280,80
+chimeras_denovo_default,5167,3552,3368
+chimeras_denovo_optimized,3783,2296,759

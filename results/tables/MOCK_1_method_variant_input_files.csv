@@ -1,0 +1,7 @@
+method,file
+removeBimeraDenovo_default,/media/ali/HDD1/Leho_chimera/seq/chimera_analysis_output/default_predictions/dada2/MOCK_2/MOCK_2_removeBimeraDenovo_default_chimeras.fasta
+removeBimeraDenovo_optimized,/media/ali/HDD1/Leho_chimera/seq/optimization_results_dada2/MOCK_2/MOCK_2_chimeras.fasta
+uchime_denovo_default,/media/ali/HDD1/Leho_chimera/seq/chimera_analysis_output/default_predictions/uchime/MOCK_2/MOCK_2_uchime_default_chimeras.fasta
+uchime_denovo_optimized,/media/ali/HDD1/Leho_chimera/seq/chimera_analysis_output/intermediate_predictions/uchime/MOCK_2/MOCK_2_uchime_chimeras.fasta
+chimeras_denovo_default,/media/ali/HDD1/Leho_chimera/seq/chimera_analysis_output/default_predictions/chimeras_denovo/MOCK_2/MOCK_2_chimeras_denovo_default_chimeras.fasta
+chimeras_denovo_optimized,/media/ali/HDD1/Leho_chimera/seq/chimera_analysis_output/intermediate_predictions/chimeras_denovo/MOCK_2/MOCK_2_chimeras_denovo_chimeras.fasta
