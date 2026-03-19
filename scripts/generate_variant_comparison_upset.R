@@ -48,7 +48,7 @@ ensure_pkg <- function(pkg, bioc = FALSE) {
   if (!require(pkg, quietly = TRUE, character.only = TRUE)) halt(paste("Missing package:", pkg))
 }
 
-for (pkg in c("data.table", "stringr", "ComplexUpset", "ggplot2")) ensure_pkg(pkg)
+for (pkg in c("data.table", "stringr", "ComplexUpset", "ggplot2", "svglite")) ensure_pkg(pkg)
 ensure_pkg("Biostrings", bioc = TRUE)
 ensure_pkg("dada2", bioc = TRUE)
 
@@ -208,7 +208,7 @@ build_set_map <- function(mock) {
   list(fn = fn_sets, fp = fp_sets, counts = counts, files = files)
 }
 
-make_upset <- function(set_map, title, out_png) {
+make_upset <- function(set_map, title, out_png, out_svg) {
   ids <- sort(unique(unlist(set_map, use.names = FALSE)))
   if (length(ids) == 0) {
     log_msg(paste("No IDs available for", title, "- skipping plot"))
@@ -227,7 +227,7 @@ make_upset <- function(set_map, title, out_png) {
     plot_df,
     pretty_cols,
     base_annotations = list(
-      "Intersection size" = ComplexUpset::intersection_size(text = list(size = 3.8, vjust = -0.25))
+      "Intersection size" = ComplexUpset::intersection_size(text = list(size = 3.8, vjust = -0.25, hjust = 0, angle = 45))
     ),
     themes = ComplexUpset::upset_default_themes(text = element_text(size = 12)),
     width_ratio = 0.25,
@@ -247,6 +247,7 @@ make_upset <- function(set_map, title, out_png) {
     )
 
   ggsave(out_png, p, width = 13, height = 7, dpi = 600, bg = "white")
+  ggsave(out_svg, p, width = 13, height = 7, bg = "white")
 }
 
 main <- function() {
@@ -262,8 +263,18 @@ main <- function() {
     fwrite(res$counts, file.path(out_dir, "method_variant_counts.csv"))
     fwrite(data.table(method = names(res$files), file = unname(unlist(res$files))), file.path(out_dir, "method_variant_input_files.csv"))
 
-    make_upset(res$fn, sprintf("%s FN: default vs optimized method overlaps", mock), file.path(out_dir, "FN_upset_default_vs_optimized_600dpi.png"))
-    make_upset(res$fp, sprintf("%s FP: default vs optimized method overlaps", mock), file.path(out_dir, "FP_upset_default_vs_optimized_600dpi.png"))
+    make_upset(
+      res$fn,
+      sprintf("%s FN: default vs optimized method overlaps", mock),
+      file.path(out_dir, "FN_upset_default_vs_optimized_600dpi.png"),
+      file.path(out_dir, "FN_upset_default_vs_optimized.svg")
+    )
+    make_upset(
+      res$fp,
+      sprintf("%s FP: default vs optimized method overlaps", mock),
+      file.path(out_dir, "FP_upset_default_vs_optimized_600dpi.png"),
+      file.path(out_dir, "FP_upset_default_vs_optimized.svg")
+    )
 
     cat(sprintf("Variant comparison complete for %s -> %s\n", mock, out_dir))
   }
